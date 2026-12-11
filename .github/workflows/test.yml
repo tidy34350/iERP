@@ -1,0 +1,40 @@
+name: i-ERP 자동 테스트
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      mail:
+        image: axllent/mailpit
+        ports: ["1025:1025", "8025:8025"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql, mbstring, curl
+      - name: 문법 검사
+        run: for f in ierp/*.php tools/*.php; do php -l "$f" || exit 1; done
+      - name: i-ERP 설치
+        env: { DB_HOST: 127.0.0.1, DB_USER: root, DB_PASS: root, SITE_URL: "http://127.0.0.1:8080/ierp" }
+        run: php tools/auto-install.php
+      - name: 웹서버 켜기
+        run: |
+          php -S 127.0.0.1:8080 -t . > /tmp/php-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/ierp/index.html >/dev/null && break; sleep 1; done
+      - name: 기능 테스트
+        run: php tools/smoke-test.php
+      - name: 실패 시 서버 기록 보기
+        if: failure()
+        run: cat /tmp/php-server.log
