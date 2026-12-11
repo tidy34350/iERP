@@ -1,0 +1,2663 @@
+{
+ "version": 1792736443062,
+ "cols": {
+  "employees": {
+   "title": "사원관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "name",
+     "l": "이름",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "select",
+     "opts": [
+      "대표이사",
+      "이사",
+      "시스템팀",
+      "기계설계팀",
+      "총무회계팀",
+      "영업팀"
+     ],
+     "req": false
+    },
+    {
+     "k": "position",
+     "l": "직급",
+     "type": "select",
+     "opts": [
+      "사원",
+      "주임",
+      "대리",
+      "과장",
+      "차장",
+      "부장",
+      "책임",
+      "수석",
+      "연구소장",
+      "총괄이사",
+      "이사"
+     ],
+     "req": false
+    },
+    {
+     "k": "role",
+     "l": "직책",
+     "type": "select",
+     "opts": [
+      "팀원",
+      "부서장",
+      "팀장"
+     ],
+     "req": false
+    },
+    {
+     "k": "access",
+     "l": "관리등급",
+     "type": "select",
+     "opts": [
+      "부서",
+      "이사",
+      "대표이사",
+      "전산"
+     ],
+     "req": false
+    },
+    {
+     "k": "userId",
+     "l": "아이디",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "phone",
+     "l": "휴대폰",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "annualLeave",
+     "l": "연차일수",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "joined",
+     "l": "입사일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "schedules": {
+   "title": "일정관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "title",
+     "l": "일정명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "type",
+     "l": "구분",
+     "type": "select",
+     "opts": [
+      "회의",
+      "출장",
+      "현장작업",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "owner",
+     "l": "담당자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "project",
+     "l": "프로젝트",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "시작일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "endDate",
+     "l": "종료일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "memo",
+     "l": "메모",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "reports": {
+   "title": "업무보고",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "kind",
+     "l": "보고구분",
+     "type": "select",
+     "opts": [
+      "일일보고",
+      "주간보고",
+      "월간보고"
+     ],
+     "req": true
+    },
+    {
+     "k": "writer",
+     "l": "작성자",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "date",
+     "l": "보고일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "title",
+     "l": "제목",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "content",
+     "l": "내용",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "meetings": {
+   "title": "회의록",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "project",
+     "l": "프로젝트",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "type",
+     "l": "회의타입",
+     "type": "select",
+     "opts": [
+      "내부회의",
+      "외부회의"
+     ],
+     "req": false
+    },
+    {
+     "k": "agenda",
+     "l": "주요안건",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "writer",
+     "l": "작성자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "회의날짜",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "start",
+     "l": "시작시간",
+     "type": "time",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "end",
+     "l": "종료시간",
+     "type": "time",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "content",
+     "l": "회의내용",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "drafts": {
+   "title": "기안서",
+   "counter": false,
+   "own": true,
+   "readAll": false,
+   "who": "writer",
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "project",
+     "l": "프로젝트명",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "제목",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "writer",
+     "l": "작성자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "기안날짜",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "content",
+     "l": "내용",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "approver",
+     "l": "승인자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "결재대기",
+      "작성중",
+      "승인",
+      "반려"
+     ],
+     "req": false
+    },
+    {
+     "k": "decidedAt",
+     "l": "처리일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "rejectReason",
+     "l": "반려 사유",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "leaves": {
+   "title": "연월차신청",
+   "counter": false,
+   "own": true,
+   "readAll": false,
+   "who": "applicant",
+   "fields": [
+    {
+     "k": "applicant",
+     "l": "신청자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "kind",
+     "l": "휴가종류",
+     "type": "select",
+     "opts": [
+      "연차",
+      "오전반차",
+      "오후반차",
+      "병가",
+      "경조사",
+      "공가",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "start",
+     "l": "시작일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "end",
+     "l": "종료일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "days",
+     "l": "일수",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "reason",
+     "l": "사유",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "approver",
+     "l": "승인자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "결재대기",
+      "승인",
+      "반려"
+     ],
+     "req": false
+    },
+    {
+     "k": "decidedAt",
+     "l": "처리일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "rejectReason",
+     "l": "반려 사유",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "vehicles": {
+   "title": "법인차량사용",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": "applicant",
+   "fields": [
+    {
+     "k": "applicant",
+     "l": "신청자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "car",
+     "l": "차량",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "start",
+     "l": "사용일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "end",
+     "l": "반납일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "timeFrom",
+     "l": "출발시간",
+     "type": "time",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "timeTo",
+     "l": "도착시간",
+     "type": "time",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "destination",
+     "l": "목적지",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "purpose",
+     "l": "용도",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "kmStart",
+     "l": "출발 계기판(km)",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "kmEnd",
+     "l": "도착 계기판(km)",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "approver",
+     "l": "승인자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "결재대기",
+      "승인",
+      "반려",
+      "반납완료"
+     ],
+     "req": false
+    },
+    {
+     "k": "decidedAt",
+     "l": "처리일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "rejectReason",
+     "l": "반려 사유",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "personalCars": {
+   "title": "개인차량신청",
+   "counter": false,
+   "own": true,
+   "readAll": false,
+   "who": "applicant",
+   "fields": [
+    {
+     "k": "applicant",
+     "l": "신청자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "운행일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "carNo",
+     "l": "차량번호",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "from",
+     "l": "출발지",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "to",
+     "l": "도착지",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "purpose",
+     "l": "업무 내용",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "km",
+     "l": "운행거리(km)",
+     "type": "number",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "rate",
+     "l": "km당 단가(원)",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "amount",
+     "l": "청구금액",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "approver",
+     "l": "승인자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "결재대기",
+      "승인",
+      "반려",
+      "지급완료"
+     ],
+     "req": false
+    },
+    {
+     "k": "decidedAt",
+     "l": "처리일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "rejectReason",
+     "l": "반려 사유",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "expenses": {
+   "title": "개인지출내역",
+   "counter": false,
+   "own": true,
+   "readAll": false,
+   "who": "applicant",
+   "fields": [
+    {
+     "k": "applicant",
+     "l": "신청자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "사용일",
+     "type": "date",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "category",
+     "l": "구분",
+     "type": "select",
+     "opts": [
+      "식대",
+      "교통비",
+      "숙박비",
+      "소모품",
+      "접대비",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "content",
+     "l": "사용 내역",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "project",
+     "l": "관련 프로젝트",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "amount",
+     "l": "금액",
+     "type": "money",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "payMethod",
+     "l": "결제수단",
+     "type": "select",
+     "opts": [
+      "개인카드",
+      "현금",
+      "계좌이체"
+     ],
+     "req": false
+    },
+    {
+     "k": "receipt",
+     "l": "영수증 제출",
+     "type": "bool",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "approver",
+     "l": "승인자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "결재대기",
+      "승인",
+      "반려",
+      "지급완료"
+     ],
+     "req": false
+    },
+    {
+     "k": "decidedAt",
+     "l": "처리일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "rejectReason",
+     "l": "반려 사유",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "cards": {
+   "title": "카드관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "user",
+     "l": "사용자",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "card",
+     "l": "카드정보",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "expiry",
+     "l": "만기(월/년)",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "issued",
+     "l": "지급일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "returned",
+     "l": "반납일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "사용중",
+      "반납",
+      "분실"
+     ],
+     "req": false
+    },
+    {
+     "k": "memo",
+     "l": "메모",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "companies": {
+   "title": "업체관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "name",
+     "l": "업체명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "industry",
+     "l": "업종",
+     "type": "select",
+     "opts": [
+      "제조",
+      "자동차부품",
+      "철강",
+      "금속가공",
+      "단조",
+      "로봇",
+      "기계",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "ceo",
+     "l": "대표자명",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "phone",
+     "l": "대표전화",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "email",
+     "l": "이메일",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "fax",
+     "l": "팩스",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "bizNo",
+     "l": "업체번호",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "kind",
+     "l": "업체구분",
+     "type": "select",
+     "opts": [
+      "과제업체",
+      "비과제업체",
+      "판매업체"
+     ],
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "정상",
+      "거래중지"
+     ],
+     "req": false
+    },
+    {
+     "k": "regDate",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "memo",
+     "l": "메모",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "contacts": {
+   "title": "담당자관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "name",
+     "l": "이름",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "title",
+     "l": "직함",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "업체명",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "phone",
+     "l": "휴대폰",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "email",
+     "l": "이메일",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "regDate",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "sales": {
+   "title": "영업관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "업체",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "contact",
+     "l": "업체담당자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "제목",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "type",
+     "l": "영업구분",
+     "type": "select",
+     "opts": [
+      "단품판매",
+      "시스템판매",
+      "과제프로젝트",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "interest",
+     "l": "관심등급",
+     "type": "select",
+     "opts": [
+      "최고관심",
+      "관심",
+      "기회가오면"
+     ],
+     "req": false
+    },
+    {
+     "k": "writer",
+     "l": "작성자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "진행중",
+      "홀딩",
+      "수주완료",
+      "실패"
+     ],
+     "req": false
+    },
+    {
+     "k": "regDate",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "nextDate",
+     "l": "다음일정일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "quotes": {
+   "title": "프로젝트견적",
+   "counter": true,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "견적번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "업체명",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "contact",
+     "l": "견적업체담당자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "project",
+     "l": "프로젝트명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "finalCustomer",
+     "l": "최종고객",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "salesRep",
+     "l": "영업담당",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "issueNo",
+     "l": "발행번호",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "reqDate",
+     "l": "요청날짜",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "submitDate",
+     "l": "제출날짜",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "submitAmt",
+     "l": "제출금액",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "orderAmt",
+     "l": "수주금액",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "orderDate",
+     "l": "수주일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "견적중",
+      "보류",
+      "수주완료",
+      "실주"
+     ],
+     "req": false
+    }
+   ]
+  },
+  "products": {
+   "title": "판매상품",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "category",
+     "l": "분류",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "name",
+     "l": "상품명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "code",
+     "l": "상품코드",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "cost",
+     "l": "매입가",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "price",
+     "l": "기준단가",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "stock",
+     "l": "재고",
+     "type": "number",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "projects": {
+   "title": "프로젝트관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "name",
+     "l": "프로젝트명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "company",
+     "l": "업체명",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "finalCustomer",
+     "l": "최종고객",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "category",
+     "l": "사업구분",
+     "type": "select",
+     "opts": [
+      "기계",
+      "시스템",
+      "과제",
+      "영업",
+      "총무"
+     ],
+     "req": false
+    },
+    {
+     "k": "orderDate",
+     "l": "수주일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "start",
+     "l": "시작일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "end",
+     "l": "종료일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "progress",
+     "l": "진행률",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "진행중",
+      "수주완료",
+      "완료",
+      "보류"
+     ],
+     "req": false
+    },
+    {
+     "k": "instruction",
+     "l": "지시사항",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "as": {
+   "title": "A/S관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "receiptDate",
+     "l": "접수일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "업체",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "contact",
+     "l": "업체담당자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "A/S 접수제목",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "owner",
+     "l": "A/S 담당자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "cost",
+     "l": "비용",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "visitDate",
+     "l": "방문예정일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "channel",
+     "l": "접수경로",
+     "type": "select",
+     "opts": [
+      "전화",
+      "메일",
+      "방문",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "처리상태",
+     "type": "select",
+     "opts": [
+      "접수",
+      "진행중",
+      "완료"
+     ],
+     "req": false
+    },
+    {
+     "k": "invoiceDate",
+     "l": "계산서발행일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "action",
+     "l": "조치내용",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "incomes": {
+   "title": "수입관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "의뢰기업",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "project",
+     "l": "공사프로젝트",
+     "type": "ref",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "orderAmt",
+     "l": "수주금액",
+     "type": "money",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "received",
+     "l": "수금액",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "payType",
+     "l": "금액타입",
+     "type": "select",
+     "opts": [
+      "전체금액",
+      "선금",
+      "중도금",
+      "잔금"
+     ],
+     "req": false
+    },
+    {
+     "k": "invoiceDate",
+     "l": "계산서발행일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dueDate",
+     "l": "수금예정일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "receivedDate",
+     "l": "수금완료일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "purchases": {
+   "title": "매입관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "vendor",
+     "l": "매입업체",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "project",
+     "l": "공사프로젝트",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "orderAmt",
+     "l": "발주금액",
+     "type": "money",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "paid",
+     "l": "지급금액",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "payType",
+     "l": "금액타입",
+     "type": "select",
+     "opts": [
+      "전액",
+      "분할"
+     ],
+     "req": false
+    },
+    {
+     "k": "dueDate",
+     "l": "지출예정일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "paidDate",
+     "l": "지출일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "method",
+     "l": "지급방법",
+     "type": "select",
+     "opts": [
+      "법인계좌",
+      "법인카드",
+      "현금",
+      "기타"
+     ],
+     "req": false
+    }
+   ]
+  },
+  "groupOrders": {
+   "title": "그룹발주",
+   "counter": true,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "그룹발주번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "vendor",
+     "l": "공급업체",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "projectNo",
+     "l": "견적번호",
+     "type": "quote",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "project",
+     "l": "프로젝트",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "orderer",
+     "l": "발주자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "item",
+     "l": "주요품목",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "amount",
+     "l": "금액",
+     "type": "money",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "date",
+     "l": "발주일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "대기",
+      "진행",
+      "완료",
+      "취소"
+     ],
+     "req": false
+    }
+   ]
+  },
+  "orders": {
+   "title": "개별발주",
+   "counter": true,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "no",
+     "l": "개별발주번호",
+     "type": "auto",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "groupNo",
+     "l": "그룹발주번호",
+     "type": "group",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "projectNo",
+     "l": "견적번호",
+     "type": "quote",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "project",
+     "l": "프로젝트",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "vendor",
+     "l": "공급업체",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "orderer",
+     "l": "발주자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "item",
+     "l": "주요품목",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "amount",
+     "l": "금액",
+     "type": "money",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "date",
+     "l": "발주일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "select",
+     "opts": [
+      "대기",
+      "확정",
+      "취소"
+     ],
+     "req": false
+    }
+   ]
+  },
+  "mktContacts": {
+   "title": "홍보 연락처",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "name",
+     "l": "이름",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "company",
+     "l": "회사",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "dept",
+     "l": "부서",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "직책",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "email",
+     "l": "이메일",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "phone",
+     "l": "휴대폰",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "tel",
+     "l": "전화",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "address",
+     "l": "주소",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "category",
+     "l": "구분",
+     "type": "select",
+     "opts": [
+      "수요업체",
+      "기관",
+      "로봇협회·단체",
+      "연구소·대학",
+      "협력·공급업체",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "consent",
+     "l": "수신동의",
+     "type": "select",
+     "opts": [
+      "미확인",
+      "동의",
+      "거부"
+     ],
+     "req": false
+    },
+    {
+     "k": "uploader",
+     "l": "등록자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "source",
+     "l": "출처",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "regDate",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "memo",
+     "l": "메모",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "mktTemplates": {
+   "title": "이메일 템플릿",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "slot",
+     "l": "번호",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "name",
+     "l": "이름",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "subject",
+     "l": "메일 제목",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "html",
+     "l": "HTML",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "updatedBy",
+     "l": "수정자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "updatedAt",
+     "l": "수정일",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "mktCampaigns": {
+   "title": "홍보메일 발송",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "title",
+     "l": "발송명",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "slot",
+     "l": "템플릿",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "subject",
+     "l": "제목",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "html",
+     "l": "HTML",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "cats",
+     "l": "구분",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "count",
+     "l": "받는 사람 수",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "sender",
+     "l": "발송자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "createdAt",
+     "l": "등록 시각",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "text",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "mktSends": {
+   "title": "발송 기록",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "campaignId",
+     "l": "발송",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "contactId",
+     "l": "연락처",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "email",
+     "l": "이메일",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "name",
+     "l": "이름",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "company",
+     "l": "회사",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "category",
+     "l": "구분",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "token",
+     "l": "토큰",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "status",
+     "l": "상태",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "sentAt",
+     "l": "발송 시각",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "openedAt",
+     "l": "열람 시각",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "openCount",
+     "l": "열람 횟수",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "clickCount",
+     "l": "클릭 수",
+     "type": "number",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "supplies": {
+   "title": "사내물품관리",
+   "counter": false,
+   "own": false,
+   "readAll": false,
+   "who": null,
+   "fields": [
+    {
+     "k": "name",
+     "l": "품목명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "spec",
+     "l": "규격",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "category",
+     "l": "분류",
+     "type": "select",
+     "opts": [
+      "사무용품",
+      "전산장비",
+      "공구",
+      "소모품",
+      "안전용품",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "qty",
+     "l": "수량",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "unit",
+     "l": "단위",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "minQty",
+     "l": "최소 보유수량",
+     "type": "number",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "location",
+     "l": "보관 위치",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "manager",
+     "l": "관리자",
+     "type": "ref",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "buyDate",
+     "l": "구입일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "price",
+     "l": "단가",
+     "type": "money",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "memo",
+     "l": "비고",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "notices": {
+   "title": "공지사항",
+   "counter": false,
+   "own": false,
+   "readAll": true,
+   "who": null,
+   "fields": [
+    {
+     "k": "pinned",
+     "l": "중요",
+     "type": "bool",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "제목",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "content",
+     "l": "내용",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "writer",
+     "l": "작성자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  },
+  "files": {
+   "title": "자료실",
+   "counter": false,
+   "own": false,
+   "readAll": true,
+   "who": null,
+   "fields": [
+    {
+     "k": "category",
+     "l": "분류",
+     "type": "select",
+     "opts": [
+      "양식",
+      "규정",
+      "기술자료",
+      "회의자료",
+      "기타"
+     ],
+     "req": false
+    },
+    {
+     "k": "title",
+     "l": "자료명",
+     "type": "text",
+     "opts": null,
+     "req": true
+    },
+    {
+     "k": "link",
+     "l": "파일 위치",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "desc",
+     "l": "설명",
+     "type": "textarea",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "writer",
+     "l": "등록자",
+     "type": "text",
+     "opts": null,
+     "req": false
+    },
+    {
+     "k": "date",
+     "l": "등록일",
+     "type": "date",
+     "opts": null,
+     "req": false
+    }
+   ]
+  }
+ },
+ "menus": {
+  "dashboard": {
+   "title": "대시보드",
+   "col": null,
+   "readAll": false,
+   "view": null
+  },
+  "approvals": {
+   "title": "결재함",
+   "col": null,
+   "readAll": false,
+   "view": "approvals"
+  },
+  "notices": {
+   "title": "공지사항",
+   "col": "notices",
+   "readAll": true,
+   "view": null
+  },
+  "files": {
+   "title": "자료실",
+   "col": "files",
+   "readAll": true,
+   "view": null
+  },
+  "employees": {
+   "title": "사원관리",
+   "col": "employees",
+   "readAll": false,
+   "view": null
+  },
+  "schedules": {
+   "title": "일정관리",
+   "col": "schedules",
+   "readAll": false,
+   "view": "calendar"
+  },
+  "reports": {
+   "title": "업무보고",
+   "col": "reports",
+   "readAll": false,
+   "view": "calendar"
+  },
+  "meetings": {
+   "title": "회의록",
+   "col": "meetings",
+   "readAll": false,
+   "view": null
+  },
+  "drafts": {
+   "title": "기안서",
+   "col": "drafts",
+   "readAll": false,
+   "view": null
+  },
+  "leaves": {
+   "title": "연월차신청",
+   "col": "leaves",
+   "readAll": false,
+   "view": null
+  },
+  "vehicles": {
+   "title": "법인차량사용",
+   "col": "vehicles",
+   "readAll": false,
+   "view": null
+  },
+  "personalCars": {
+   "title": "개인차량신청",
+   "col": "personalCars",
+   "readAll": false,
+   "view": null
+  },
+  "expenses": {
+   "title": "개인지출내역",
+   "col": "expenses",
+   "readAll": false,
+   "view": null
+  },
+  "companies": {
+   "title": "업체관리",
+   "col": "companies",
+   "readAll": false,
+   "view": null
+  },
+  "contacts": {
+   "title": "담당자관리",
+   "col": "contacts",
+   "readAll": false,
+   "view": null
+  },
+  "sales": {
+   "title": "영업관리",
+   "col": "sales",
+   "readAll": false,
+   "view": null
+  },
+  "quotes": {
+   "title": "프로젝트견적",
+   "col": "quotes",
+   "readAll": false,
+   "view": null
+  },
+  "products": {
+   "title": "판매상품",
+   "col": "products",
+   "readAll": false,
+   "view": null
+  },
+  "mktContacts": {
+   "title": "홍보 연락처",
+   "col": "mktContacts",
+   "readAll": false,
+   "view": null
+  },
+  "mktTemplates": {
+   "title": "이메일 템플릿",
+   "col": "mktTemplates",
+   "readAll": false,
+   "view": "mktTemplates"
+  },
+  "mktCampaigns": {
+   "title": "홍보메일 발송",
+   "col": "mktCampaigns",
+   "readAll": false,
+   "view": "mktCampaigns"
+  },
+  "projects": {
+   "title": "프로젝트관리",
+   "col": "projects",
+   "readAll": false,
+   "view": null
+  },
+  "gantt": {
+   "title": "프로젝트일정",
+   "col": "projects",
+   "readAll": false,
+   "view": "gantt"
+  },
+  "as": {
+   "title": "A/S관리",
+   "col": "as",
+   "readAll": false,
+   "view": null
+  },
+  "incomes": {
+   "title": "수입관리",
+   "col": "incomes",
+   "readAll": false,
+   "view": null
+  },
+  "purchases": {
+   "title": "매입관리",
+   "col": "purchases",
+   "readAll": false,
+   "view": null
+  },
+  "exec": {
+   "title": "실행가관리",
+   "col": null,
+   "readAll": false,
+   "view": "exec"
+  },
+  "cards": {
+   "title": "카드관리",
+   "col": "cards",
+   "readAll": false,
+   "view": null
+  },
+  "personalCarsAdmin": {
+   "title": "개인차량관리",
+   "col": "personalCars",
+   "readAll": false,
+   "view": null
+  },
+  "expensesAdmin": {
+   "title": "개인지출관리",
+   "col": "expenses",
+   "readAll": false,
+   "view": null
+  },
+  "supplies": {
+   "title": "사내물품관리",
+   "col": "supplies",
+   "readAll": false,
+   "view": null
+  },
+  "groupOrders": {
+   "title": "그룹발주",
+   "col": "groupOrders",
+   "readAll": false,
+   "view": null
+  },
+  "orders": {
+   "title": "개별발주",
+   "col": "orders",
+   "readAll": false,
+   "view": null
+  },
+  "stats": {
+   "title": "통계",
+   "col": null,
+   "readAll": false,
+   "view": "stats"
+  },
+  "perms": {
+   "title": "권한설정",
+   "col": null,
+   "readAll": false,
+   "view": "perms"
+  }
+ },
+ "order": [
+  "dashboard",
+  "approvals",
+  "notices",
+  "files",
+  "employees",
+  "schedules",
+  "reports",
+  "meetings",
+  "drafts",
+  "leaves",
+  "vehicles",
+  "personalCars",
+  "expenses",
+  "companies",
+  "contacts",
+  "sales",
+  "quotes",
+  "products",
+  "mktContacts",
+  "mktTemplates",
+  "mktCampaigns",
+  "projects",
+  "gantt",
+  "as",
+  "incomes",
+  "purchases",
+  "exec",
+  "cards",
+  "personalCarsAdmin",
+  "expensesAdmin",
+  "supplies",
+  "groupOrders",
+  "orders",
+  "stats",
+  "perms"
+ ],
+ "permMenus": [
+  "notices",
+  "files",
+  "employees",
+  "schedules",
+  "reports",
+  "meetings",
+  "drafts",
+  "leaves",
+  "vehicles",
+  "personalCars",
+  "expenses",
+  "companies",
+  "contacts",
+  "sales",
+  "quotes",
+  "products",
+  "mktContacts",
+  "mktTemplates",
+  "mktCampaigns",
+  "projects",
+  "gantt",
+  "as",
+  "incomes",
+  "purchases",
+  "exec",
+  "cards",
+  "personalCarsAdmin",
+  "expensesAdmin",
+  "supplies",
+  "groupOrders",
+  "orders",
+  "stats"
+ ],
+ "defaultPerms": {
+  "공통": [
+   "schedules",
+   "reports",
+   "meetings",
+   "drafts",
+   "leaves",
+   "vehicles",
+   "personalCars",
+   "expenses",
+   "mktContacts"
+  ],
+  "시스템팀": [
+   "as",
+   "projects",
+   "gantt"
+  ],
+  "기계설계팀": [],
+  "총무회계팀": [
+   "cards",
+   "incomes",
+   "purchases",
+   "exec",
+   "personalCarsAdmin",
+   "expensesAdmin",
+   "supplies",
+   "notices",
+   "files",
+   "companies",
+   "contacts"
+  ],
+  "영업팀": [
+   "sales",
+   "companies",
+   "contacts",
+   "quotes",
+   "mktTemplates",
+   "mktCampaigns"
+  ]
+ },
+ "newMenus": [
+  "mktContacts",
+  "mktTemplates",
+  "mktCampaigns"
+ ]
+}
